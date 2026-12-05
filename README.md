@@ -7,6 +7,34 @@
 1. **Spike detector (statistics):** flags vehicle components whose complaints suddenly jump above their normal level, then measures how many real recalls it flagged early and how many months of warning it gave.
 2. **Recall risk model (machine learning):** scores every vehicle, model year and component each month on how likely it is to be recalled in the next 6 months.
 
+## Results (real NHTSA data through December 2026)
+
+Everything below is measured on years the detector and model never saw during tuning or training. Full report: [results/report.md](results/report.md).
+
+**Spike detector** (thresholds tuned on 2012 to 2018 recalls, tested on recalls from 2019 on)
+
+| Metric | Value |
+|---|---|
+| Recall campaigns tested | 1,750 (1,366 had complaints beforehand, so were detectable) |
+| Caught early, 1 to 24 months before the recall | 369 of 1,366 (27%) |
+| Median warning time | 14 months |
+| Alert precision | 7.3% of 14,449 alerts |
+
+**Recall risk model** (trained 2011 to 2018, tested mid-2019 on; predicts a recall within 6 months)
+
+| Metric | Model | Baseline: rank by complaints in last 6 months |
+|---|---|---|
+| ROC-AUC | 0.791 | 0.571 |
+| PR-AUC | 0.040 | 0.017 |
+| Precision of the top 50 each month | 7.6% | 4.1% |
+
+Only 1.19% of vehicle-component-months see a recall within 6 months, so the model's top-50 list is about 6x better than random and roughly 2x better than counting complaints.
+
+![Lead time](results/lead_time.png)
+![PR curve](results/pr_curve.png)
+
+**Reading the numbers honestly:** most recalls are not preceded by a clear complaint spike, and most spikes never become recalls, so precision is low by nature. The value is in ranking: the model concentrates real upcoming recalls near the top of the list far better than complaint counts alone.
+
 ## Why it matters
 
 Recalls are expensive for automakers and suppliers alike, and the cost grows the later a defect is caught. Software and electronics are now the largest recall category. Since the TREAD Act, automakers have been required to report early-warning data to NHTSA, which screens complaints for defect trends. This project is a small, open version of that kind of early-warning analysis.

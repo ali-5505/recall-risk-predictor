@@ -1,0 +1,33 @@
+{
+  "data": {
+    "data_end": "2026-12",
+    "complaints": 991901,
+    "recall_campaigns": 13587,
+    "tracked_keys": 40959
+  },
+  "detector": {
+    "campaigns": 1750,
+    "detectable": 1366,
+    "caught": 369,
+    "coverage": 0.27013177159590046,
+    "median_lead": 14.0,
+    "mean_lead": 13.230352303523036,
+    "alerts_scored": 14449,
+    "precision": 0.07336147830299675,
+    "thresholds": {
+      "min_count": 3,
+      "ratio": 2.0
+    }
+  },
+  "model": {
+    "test_rows": 1078258,
+    "positive_rate": 0.011906241363384274,
+    "roc_auc": 0.7910769659134651,
+    "pr_auc": 0.04041341898774077,
+    "baseline_roc_auc": 0.5711052881177052,
+    "baseline_pr_auc": 0.016628343070526776,
+    "precision_at_k": 0.0761904761904762,
+    "baseline_precision_at_k": 0.04119047619047619,
+    "lift_at_k": 6.39920474187494
+  }
+}
